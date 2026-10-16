@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="PT-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>GameStore | Jogos</title>
+</head>
+<body>
+    <header>
+        <h1>GameStore</h1>
+        <p>Sistema administrativo</p>
+    </header>
+        
+
+    <main>
+        <h2>Catálogo de Jogos</h2>
+        <p class="mensagem-vazia" th:if="${#lists.isEmpty(jogos)}">
+            Nenhum jogo cadastrado ainda.
+        </p>
+
+        <table th:if="${!#lists.isEmpty(jogos)}" border="1">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>  
+                    <th>Plataforma</th>
+                    <th>Gênero</th>
+                    <th>Estoque</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="jogo : ${jogos}">
+                    <td th:text="${jogo.nome}">Nome do jogos</td>
+                    <td th:text="${jogo.preco}">0.00</td>
+                    <td th:text="${jogo.plataforma}">Plataforma</td>
+                    <td th:text="${jogo.genero}">Gênero</td>
+                    <td th:text="${jogo.quantidadeEstoque}">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

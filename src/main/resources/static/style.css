@@ -1,0 +1,158 @@
+
+/* Configurações gerais da página */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #11111b;
+    color: #f5f3ff;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #1c1b2e;
+    padding: 24px 40px;
+    border-bottom: 2px solid #8b5cf6;
+}
+
+header h1 {
+    margin: 0;
+    color: #a78bfa;
+    font-size: 30px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #c4b5fd;
+}
+
+/* Conteúdo principal */
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+h2 {
+    margin-bottom: 24px;
+    font-size: 25px;
+}
+
+/* Mensagem de catálogo vazio */
+.mensagem-vazia {
+    padding: 20px;
+    background-color: #1c1b2e;
+    border: 1px solid #393451;
+    border-radius: 10px;
+    color: #c4b5fd;
+}
+
+/* Tabela de jogos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1c1b2e;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #393451;
+}
+
+th {
+    background-color: #312653;
+    color: #ddd6fe;
+}
+
+tbody tr:hover {
+    background-color: #292540;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 650px) {
+    header {
+        padding: 22px;
+    }
+
+    main {
+        margin-top: 25px;
+        padding: 0 14px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 9px 6px;
+    }
+}
+
+
+/* Formulário de cadastro */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+    padding: 24px;
+    background-color: #1c1b2e;
+    border: 1px solid #393451;
+    border-radius: 12px;
+}
+
+form label {
+    margin-top: 8px;
+    color: #ddd6fe;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #51456f;
+    border-radius: 6px;
+    background-color: #11111b;
+    color: #f5f3ff;
+    font: inherit;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 2px solid #8b5cf6;
+    border-color: #a78bfa;
+}
+
+form button {
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #8b5cf6;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #7c3aed;
+}
+
+main a {
+    color: #c4b5fd;
+}
+

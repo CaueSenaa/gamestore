@@ -14,6 +14,6 @@ class JogoRepositoryTest {
 
     @Test
     void deveConectarAoRepositorioDeJogos() {
-        assertNotNull(jogoRepository);
+        assertNotNull(jogoRepository.findAll());
     }
 }
