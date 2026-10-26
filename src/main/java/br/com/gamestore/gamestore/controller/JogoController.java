@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -35,16 +36,34 @@ public class JogoController {
         return "formulario-jogo";
     }
 
+    @GetMapping("/jogos/editar/{id}")
+    public String exibirFormularioEdicao(@PathVariable Long id, Model model){
+        Jogo jogo = jogoRepository.findById(id).orElse(null);
+
+        if (jogo == null){
+            return "redirect:/jogos";
+        }
+
+        model.addAttribute("jogo", jogo);
+
+        return "formulario-jogo";
+    }
+
+
     @PostMapping("/jogos/salvar")
     public String salvarJogo(@ModelAttribute Jogo jogo) {
+        System.out.println("ID recebido: " + jogo.getId());
+        
         jogoRepository.save(jogo);
         
         return "redirect:/jogos";
+
     }
     
     
     
 }
+
 
 
 

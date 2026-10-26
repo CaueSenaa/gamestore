@@ -27,6 +27,7 @@
                     <th>Plataforma</th>
                     <th>Gênero</th>
                     <th>Estoque</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
 
@@ -37,6 +38,11 @@
                     <td th:text="${jogo.plataforma}">Plataforma</td>
                     <td th:text="${jogo.genero}">Gênero</td>
                     <td th:text="${jogo.quantidadeEstoque}">0</td>
+                    <td>
+                        <a th:href="@{/jogos/editar/{id}(id=${jogo.id})}">
+                            Editar
+                        </a>
+                    </td>
                 </tr>
             </tbody>
         </table>
