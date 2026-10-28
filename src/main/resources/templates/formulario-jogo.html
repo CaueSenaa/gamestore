@@ -24,17 +24,29 @@
 
               <label for="nome">Nome do jogo</label>
               <input type="text" id="nome" th:field="*{nome}" required>
+              <p th:if="${#fields.hasErrors('nome')}"
+                 th:errors="*{nome}"
+                 class="erro"></p>
 
                 <label for="preco">Preço (R$)</label>
                 <input type="number" id="preco" th:field="*{preco}"
-                       min="0.01" step="0.01" required>
+                       step="0.01" required>
+                <p th:if="${#fields.hasErrors('preco')}"
+                   th:errors="*{preco}"
+                   class="erro"></p>
 
                 <label for="plataforma">Plataforma</label>
                 <input type="text" id="plataforma"
                        th:field="*{plataforma}" required>
+                <p th:if="${#fields.hasErrors('plataforma')}"
+                   th:errors="*{plataforma}"
+                   class="erro"></p>       
                        
                 <label for="genero">Gênero</label>
                 <input type="text" id="genero" th:field="*{genero}" required>
+                <p th:if="${#fields.hasErrors('genero')}"
+                   th:errors="*{genero}"
+                   class="erro"></p>
 
                 <label for="descricao">Descrição</label>
                 <textarea id="descricao" th:field="*{descricao}"
@@ -44,6 +56,9 @@
                 <input type="number" id="quantidadeEstoque"
                        th:field="*{quantidadeEstoque}"
                        min="0" step="1" required>
+                <p th:if="${#fields.hasErrors('quantidadeEstoque')}"
+                   th:errors="*{quantidadeEstoque}"
+                   class="erro"></p>
 
                 <button type="submit">Salvar jogo</button>
         </form>

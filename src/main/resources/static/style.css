@@ -156,3 +156,62 @@ main a {
     color: #c4b5fd;
 }
 
+/* Ações da tabela */
+.acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    white-space: nowrap;
+    padding-right: 24px;
+}
+
+.acoes form{
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+/* Botão excluir compacto */
+.botao-excluir {
+    padding: 8px 12px;
+    border: 1px solid #7f1d1d;
+    border-radius: 6px;
+    background-color: #451a1a;
+    color: #fecaca;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background-color: #7f1d1d;
+    border-color: #ef4444;
+}
+
+/* Botão cadastrar */
+.botao-cadastrar {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 11px 16px;
+    border-radius: 7px;
+    background-color: #8b5cf6;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.botao-cadastrar:hover {
+    background-color: #7c3aed;
+}
+
+/* Mensagens de validação */
+.erro {
+    color: #f87171;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+  

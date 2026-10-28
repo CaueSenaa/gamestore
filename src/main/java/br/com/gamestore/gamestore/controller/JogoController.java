@@ -9,7 +9,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+
 import java.util.List;
+
+
 
 
 @Controller 
@@ -49,10 +54,24 @@ public class JogoController {
         return "formulario-jogo";
     }
 
-
+    @PostMapping("/jogos/excluir/{id}")
+    public String excluirJogo(@PathVariable Long id) {
+        jogoRepository.deleteById(id);
+        
+        return "redirect:/jogos";
+    }
+    
     @PostMapping("/jogos/salvar")
-    public String salvarJogo(@ModelAttribute Jogo jogo) {
+    public String salvarJogo(
+            @Valid @ModelAttribute Jogo jogo, 
+            BindingResult resultado) {
+
         System.out.println("ID recebido: " + jogo.getId());
+
+        if (resultado.hasErrors()) {
+           
+            return "formulario-jogo";
+        }
         
         jogoRepository.save(jogo);
         
@@ -63,6 +82,8 @@ public class JogoController {
     
     
 }
+
+
 
 
 
