@@ -66,22 +66,20 @@ public class JogoController {
             @Valid @ModelAttribute Jogo jogo, 
             BindingResult resultado) {
 
-        System.out.println("ID recebido: " + jogo.getId());
-
         if (resultado.hasErrors()) {
-           
             return "formulario-jogo";
         }
         
         jogoRepository.save(jogo);
         
         return "redirect:/jogos";
-
     }
     
     
     
 }
+
+           
 
 
 
