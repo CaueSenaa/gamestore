@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>GameStore | Clientes</title>
+</head>
+<body>
+
+    <header>
+        <h1>GameStore</h1>
+        <p>Sistema administrativo</p>
+    </header>
+
+    <main>
+        <h2>Cadastro de Clientes</h2>
+
+        <a th:href="@{/clientes/novo}" class="botao-cadastrar">
+            + Cadastrar cliente
+        </a>
+
+        <p class="mensagem-vazia" th:if="${#lists.isEmpty(clientes)}">
+            Nenhum cliente cadastrado ainda.
+        </p>
+
+        <table th:if="${!#lists.isEmpty(clientes)}" border="1">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="cliente : ${clientes}">
+                    <td th:text="${cliente.nome}">Nome do cliente</td>
+                    <td th:text="${cliente.email}">email@exemplo.com</td>
+                    <td th:text="${cliente.telefone}">(00) 00000-0000</td>
+                    <td>
+                     <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
+                         Editar
+                     </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+</body>
+</html>
