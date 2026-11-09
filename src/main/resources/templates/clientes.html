@@ -39,7 +39,7 @@
                     <td th:text="${cliente.nome}">Nome do cliente</td>
                     <td th:text="${cliente.email}">email@exemplo.com</td>
                     <td th:text="${cliente.telefone}">(00) 00000-0000</td>
-                    <td>
+                    <td class="acoes">
                         <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
                          Editar
                         </a>
@@ -48,7 +48,10 @@
                            method="post"
                            style="display: inline">
                         
-                        <button type="submit">Excluir</button>
+                        <button type="submit" class="botao-excluir"
+                                onclick="return confirm('tem certeza de que deseja excluir este cliente?')">
+                                Excluir
+                        </button>
 
                         </form>
                     </td>
@@ -56,6 +59,6 @@
             </tbody>
         </table>
     </main>
-
+    <div th:replace="~{fragments/menu :: menuInferior('clientes')}"></div>
 </body>
 </html>

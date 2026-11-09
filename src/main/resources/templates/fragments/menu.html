@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <nav class="menu-inferior" th:fragment="menuInferior(paginaAtiva)">
+
+        <a href="#" class="item-menu"
+           th:classappend="${paginaAtiva == 'inicio' ? 'ativo' : ''}">
+            <span class="icone-menu">⌂</span>
+            <span>Início</span>
+        </a>
+
+        <a th:href="@{/jogos}" class="item-menu"
+           th:classappend="${paginaAtiva == 'jogos' ? ' ativo' : ''}">
+            <span class="icone-menu">🎮</span>
+             <span>Jogos</span>
+        </a>
+
+          <a th:href="@{/clientes}" class="item-menu"
+           th:classappend="${paginaAtiva == 'clientes' ? ' ativo' : ''}">
+            <span class="icone-menu">♟</span>
+            <span>Clientes</span>
+        </a>
+
+        <a href="#" class="item-menu desabilitado">
+            <span class="icone-menu">🛒</span>
+            <span>Vendas</span>
+            <small>Em breve</small>
+        </a>
+
+        <a href="#" class="item-menu desabilitado">
+            <span class="icone-menu">⚙</span>
+            <span>Configurações</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

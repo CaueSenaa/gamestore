@@ -11,7 +11,7 @@
              Cadastrar cliente
     </h1>
 
-    <form th:action="${cliente.id == null ? '/cliente/salvar' : '/clientes/atualizar'}" 
+    <form th:action="${cliente.id == null ? '/clientes/salvar' : '/clientes/atualizar'}" 
           th:object="${cliente}" method="post" novalidate>
 
         <input type="hidden" th:field="*{id}">

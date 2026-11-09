@@ -177,7 +177,7 @@ main a {
 /* Botão excluir compacto */
 .botao-excluir {
     padding: 8px 12px;
-    border: 1px solid #7f1d1d;
+    border: none;
     border-radius: 6px;
     background-color: #451a1a;
     color: #fecaca;
@@ -187,7 +187,6 @@ main a {
 
 .botao-excluir:hover {
     background-color: #7f1d1d;
-    border-color: #ef4444;
 }
 
 /* Botão cadastrar */
@@ -214,4 +213,97 @@ main a {
     margin-top: 5px;
     margin-bottom: 10px;
 }
-  
+
+/* Menu de navegação inferior */
+.menu-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #1c1b2e;
+    border: 1px solid #393451;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    z-index: 1000;
+}
+
+.item-menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 90px;
+    padding: 8px 12px;
+    color: #a5a0bd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.icone-menu {
+    font-size: 25px;
+}
+
+.item-menu:hover,
+.item-menu.ativo {
+    color: #a78bfa;
+}
+
+.item-menu.ativo::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    width: 65%;
+    height: 3px;
+    border-radius: 3px;
+    background-color: #8b5cf6;
+}
+
+.item-menu.desabilitado {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.item-menu small {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    padding: 3px 7px;
+    border-radius: 10px;
+    background-color: #8b5cf6;
+    color: white;
+    font-size: 9px;
+}
+
+/* Espaço para o menu não cobrir o conteúdo */
+body {
+    padding-bottom: 100px;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 650px) {
+    .menu-inferior {
+        padding: 8px 3px;
+    }
+
+    .item-menu {
+        min-width: 0;
+        padding: 8px 5px;
+        font-size: 11px;
+    }
+
+    .icone-menu {
+        font-size: 21px;
+    }
+
+    .item-menu small {
+        font-size: 8px;
+        right: -3px;
+    }
+}
