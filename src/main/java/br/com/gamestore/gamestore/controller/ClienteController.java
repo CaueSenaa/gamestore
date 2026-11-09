@@ -69,7 +69,6 @@ public class ClienteController {
         return "redirect:/clientes";
     }
     
-
     @GetMapping("/clientes/editar/{id}")
     public String editarCliente(@PathVariable Long id, Model model) {
 
@@ -81,7 +80,16 @@ public class ClienteController {
         return "formulario-cliente";
     }
     
+    @PostMapping("/clientes/excluir/{id}")
+    public String excluirCliente(@PathVariable Long id){
+
+        clienteRepository.deleteById(id);
+
+        return "redirect:/clientes";
+
+    }
     
 }
+
 
     

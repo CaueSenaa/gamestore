@@ -40,9 +40,17 @@
                     <td th:text="${cliente.email}">email@exemplo.com</td>
                     <td th:text="${cliente.telefone}">(00) 00000-0000</td>
                     <td>
-                     <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
+                        <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
                          Editar
-                     </a>
+                        </a>
+
+                        <form th:action="@{/clientes/excluir/{id}(id=${cliente.id})}"
+                           method="post"
+                           style="display: inline">
+                        
+                        <button type="submit">Excluir</button>
+
+                        </form>
                     </td>
                 </tr>
             </tbody>
