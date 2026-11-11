@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/style.css}">
     <title>GameStore | Clientes</title>
 </head>
+
 <body>
 
     <header>
@@ -24,41 +26,47 @@
             Nenhum cliente cadastrado ainda.
         </p>
 
-        <table th:if="${!#lists.isEmpty(clientes)}" border="1">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>E-mail</th>
-                    <th>Telefone</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
 
-            <tbody>
-                <tr th:each="cliente : ${clientes}">
-                    <td th:text="${cliente.nome}">Nome do cliente</td>
-                    <td th:text="${cliente.email}">email@exemplo.com</td>
-                    <td th:text="${cliente.telefone}">(00) 00000-0000</td>
-                    <td class="acoes">
-                        <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
-                         Editar
-                        </a>
+        <div class="tabela-responsiva tabela-responsiva-clientes" th:if="${!#lists.isEmpty(clientes)}">
 
-                        <form th:action="@{/clientes/excluir/{id}(id=${cliente.id})}"
-                           method="post"
-                           style="display: inline">
-                        
-                        <button type="submit" class="botao-excluir"
-                                onclick="return confirm('tem certeza de que deseja excluir este cliente?')">
-                                Excluir
-                        </button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Telefone</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-                        </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                <tbody>
+                    <tr th:each="cliente : ${clientes}">
+                        <td th:text="${cliente.nome}">Nome do cliente</td>
+                        <td th:text="${cliente.email}">email@exemplo.com</td>
+                        <td th:text="${cliente.telefone}">(00) 00000-0000</td>
+
+                        <td class="acoes">
+                            <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
+                                Editar
+                            </a>
+
+                            <form th:action="@{/clientes/excluir/{id}(id=${cliente.id})}" method="post">
+
+                                <button type="submit" class="botao-excluir"
+                                    onclick="return confirm('Tem certeza de que deseja excluir este cliente?')">
+                                    Excluir
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
     </main>
     <div th:replace="~{fragments/menu :: menuInferior('clientes')}"></div>
 </body>
+
 </html>

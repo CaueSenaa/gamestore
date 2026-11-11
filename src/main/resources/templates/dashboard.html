@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GameStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <main>
+        <h1>Dashboard</h1>
+        <p>Bem-vindo ao painel administrativo da GameStore!</p>
+
+        <section class="indicadores">
+
+
+            <div class="card-indicador">
+
+                <div class="indicador-cabecalho">
+                    <span class="material-symbols-rounded">sports_esports</span>
+                    <h2>Jogos cadastrados</h2>
+                </div>
+
+                <p th:text="${totalJogos}">0</p>
+
+            </div>
+
+            <div class="card-indicador">
+
+                <div class="indicador-cabecalho">
+                    <span class="material-symbols-rounded">group</span>
+                    <h2>Clientes cadastrados</h2>
+                </div>
+
+                <p th:text="${totalClientes}">0</p>
+
+            </div>
+
+            <div class="card-indicador">
+
+                <div class="indicador-cabecalho">
+                    <span class="material-symbols-rounded">shopping_cart</span>
+                    <h2>Vendas realizadas</h2>
+                </div>
+
+                <p class="indicador-pendente">Em breve</p>
+
+            </div>
+
+            <div class="card-indicador">
+
+                <div class="indicador-cabecalho">
+                    <span class="material-symbols-rounded">payments</span>
+                    <h2>Faturamento total</h2>
+                </div>
+
+                <p class="indicador-pendente">Em breve</p>
+
+            </div>
+
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/menu :: menuInferior('inicio')}"></div>
+
+</body>
+
+</html>

@@ -1,44 +1,60 @@
+
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastrar Cliente - GameStore</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStore | Cadastro de cliente</title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
-    <h1 th:text="${cliente.id == null ? 'Cadastrar cliente' : 'Editar cliente'}">
-             Cadastrar cliente
-    </h1>
+    <header>
+        <h1>GameStore</h1>
+        <p>Sistema administrativo</p>
+    </header>
 
-    <form th:action="${cliente.id == null ? '/clientes/salvar' : '/clientes/atualizar'}" 
-          th:object="${cliente}" method="post" novalidate>
+    <main>
+        <h2 th:text="${cliente.id == null ? 'Cadastrar cliente' : 'Editar cliente'}">
+            Cadastrar cliente
+        </h2>
 
-        <input type="hidden" th:field="*{id}">
+        <form th:action="${cliente.id == null ? '/clientes/salvar' : '/clientes/atualizar'}"
+              th:object="${cliente}"
+              method="post"
+              novalidate>
 
-        <label for="nome">Nome completo</label>
-        <input type="text" id="nome" th:field="*{nome}" required>
-        <p th:if="${#fields.hasErrors('nome')}"
-           th:errors="*{nome}" class="erro"></p>
+            <input type="hidden" th:field="*{id}">
 
-        <label for="email">E-mail</label>
-        <input type="email" id="email" th:field="*{email}" required>
-        <p th:if="${#fields.hasErrors('email')}"
-           th:errors="*{email}" class="erro"></p>
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" th:field="*{nome}" required>
 
-        <label for="telefone">Telefone</label>
-        <input type="text" id="telefone" th:field="*{telefone}" required>
-        <p th:if="${#fields.hasErrors('telefone')}"
-           th:errors="*{telefone}" class="erro"></p>
+            <p th:if="${#fields.hasErrors('nome')}"
+               th:errors="*{nome}" class="erro"></p>
 
-        <button type="submit"
-                th:text="${cliente.id == null ? 'Salvar cliente' : 'Atualizar cliente'}">
-            Salvar cliente
-        </button>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" th:field="*{email}" required>
 
-    </form>
+            <p th:if="${#fields.hasErrors('email')}"
+               th:errors="*{email}" class="erro"></p>
 
-    <a th:href="@{/clientes}">Voltar para clientes</a>
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone" th:field="*{telefone}" required>
+
+            <p th:if="${#fields.hasErrors('telefone')}"
+               th:errors="*{telefone}" class="erro"></p>
+
+            <button type="submit"
+                    th:text="${cliente.id == null ? 'Salvar cliente' : 'Atualizar cliente'}">
+                Salvar cliente
+            </button>
+
+        </form>
+
+        <p>
+            <a th:href="@{/clientes}">Voltar para clientes</a>
+        </p>
+    </main>
 
 </body>
 </html>

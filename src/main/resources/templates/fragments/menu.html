@@ -4,7 +4,7 @@
 
     <nav class="menu-inferior" th:fragment="menuInferior(paginaAtiva)">
 
-        <a href="#" class="item-menu"
+        <a th:href="@{/}" class="item-menu"
            th:classappend="${paginaAtiva == 'inicio' ? 'ativo' : ''}">
             <span class="icone-menu">⌂</span>
             <span>Início</span>
