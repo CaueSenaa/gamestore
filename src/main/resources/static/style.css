@@ -23,6 +23,7 @@ header {
     background-color: #1c1b2e;
     padding: 24px 40px;
     border-bottom: 2px solid #8b5cf6;
+    text-align: center;
 }
 
 header h1,
@@ -53,6 +54,7 @@ header p {
     font-family: 'Inter', sans-serif;
     font-style: italic;
 }
+
 p{
     font-family: 'Inter', sans-serif;
     font-style: italic;
@@ -459,4 +461,63 @@ body {
 /* Responsividade da tabela de clientes */
 .tabela-responsiva-clientes table {
     min-width: 600px;
+}
+
+/* Cabeçalho exclusivo do Dashboard */
+header.header-dashboard {
+    padding: 20px 40px 24px;
+}
+
+/* Organização da identidade visual */
+.logo-dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ilustração do controle */
+.logo-dashboard img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+/* Nome da loja */
+.header-dashboard .logo-dashboard h1 {
+    margin: 0;
+    color: #a78bfa;
+    font-size: 30px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Subtítulo */
+.header-dashboard .logo-dashboard p {
+    margin: 8px 0 0;
+    color: #c4b5fd;
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+}
+
+.botao-voltar {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2a2740;
+    color: #c4b5fd;
+    border: 1px solid #8b5cf6;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.botao-voltar:hover {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    box-shadow: 0 0 12px #8b5cf6;
+    transform: translateY(-2px);
 }

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/style.css}">
     <title>GameStore | Cadastrar jogo</title>
 </head>
+
 <body>
 
     <header>
@@ -16,59 +18,46 @@
     <main>
         <h2>Cadastrar novo jogo</h2>
 
-        <form th:action="@{/jogos/salvar}"
-              th:object="${jogo}"
-              method="post">
+        <form th:action="@{/jogos/salvar}" th:object="${jogo}" method="post">
 
-              <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{id}">
 
-              <label for="nome">Nome do jogo</label>
-              <input type="text" id="nome" th:field="*{nome}" required>
+            <label for="nome">Nome do jogo</label>
+            <input type="text" id="nome" th:field="*{nome}" required>
 
-              <p th:if="${#fields.hasErrors('nome')}"
-                 th:errors="*{nome}"
-                 class="erro"></p> 
+            <p th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="erro"></p>
 
-                <label for="preco">Preço (R$)</label>
-                <input type="number" id="preco" th:field="*{preco}"
-                       min="0.01" step="0.01" required>
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" th:field="*{preco}" min="0.01" step="0.01" required>
 
-                <p th:if="${#fields.hasErrors('preco')}"
-                   th:errors="*{preco}"
-                   class="erro"></p>
+            <p th:if="${#fields.hasErrors('preco')}" th:errors="*{preco}" class="erro"></p>
 
-                <label for="plataforma">Plataforma</label>
-                <input type="text" id="plataforma"
-                       th:field="*{plataforma}" required>
+            <label for="plataforma">Plataforma</label>
+            <input type="text" id="plataforma" th:field="*{plataforma}" required>
 
-                <p th:if="${#fields.hasErrors('plataforma')}"
-                   th:errors="*{plataforma}"
-                   class="erro"></p>       
-                       
-                <label for="genero">Gênero</label>
-                <input type="text" id="genero" th:field="*{genero}" required>
+            <p th:if="${#fields.hasErrors('plataforma')}" th:errors="*{plataforma}" class="erro"></p>
 
-                <p th:if="${#fields.hasErrors('genero')}"
-                   th:errors="*{genero}"
-                   class="erro"></p>
+            <label for="genero">Gênero</label>
+            <input type="text" id="genero" th:field="*{genero}" required>
 
-                <label for="descricao">Descrição</label>
-                <textarea id="descricao" th:field="*{descricao}"
-                          rows="4"></textarea>
+            <p th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}" class="erro"></p>
 
-                <label for="quantidadeEstoque">Quantidade em estoque</label>
-                <input type="number" id="quantidadeEstoque"
-                       th:field="*{quantidadeEstoque}"
-                       min="0" step="1" required>
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" th:field="*{descricao}" rows="4"></textarea>
 
-                <p th:if="${#fields.hasErrors('quantidadeEstoque')}"
-                   th:errors="*{quantidadeEstoque}"
-                   class="erro"></p>
+            <label for="quantidadeEstoque">Quantidade em estoque</label>
+            <input type="number" id="quantidadeEstoque" th:field="*{quantidadeEstoque}" min="0" step="1" required>
 
-                <button type="submit">Salvar jogo</button>
+            <p th:if="${#fields.hasErrors('quantidadeEstoque')}" th:errors="*{quantidadeEstoque}" class="erro"></p>
+
+            <button type="submit">Salvar jogo</button>
         </form>
 
         <p>
-            <a th:href="@{/jogos}">Voltar ao catálogo</a>
+            <a class="botao-voltar" th:href="@{/jogos}">Voltar ao catálogo</a>
         </p>
+
     </main>
+</body>
+</html>
+    
