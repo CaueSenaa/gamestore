@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Venda | GameStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameStore</h1>
+        <p>Sistema administrativo</p>
+    </header>
+
+    <main>
+        <h1>Nova venda</h1>
+        <p>Preencha os dados para registrar uma nova venda.</p>
+
+        <section class="secao-vendas">
+
+            <form th:action="@{/vendas/registrar}" 
+                  th:object="${request}" 
+                  method="post" 
+                  class="formulario-venda">
+
+                <h2>Dados da venda</h2>
+
+                <label for="cliente">Cliente</label>
+                <select id="cliente" 
+                        th:field="*{clienteId}" 
+                        required>
+                    <option value="">Selecione um cliente</option>
+                    <option th:each="cliente : ${clientes}" 
+                            th:value="${cliente.id}" 
+                            th:text="${cliente.nome}">
+                    </option>
+                </select>
+
+                <h2>Produto</h2>
+
+                <label for="jogo">Jogo</label>
+                <select id="jogo" th:field="*{itens[0].jogoId}" required>
+                    <option value="">Selecione um jogo</option>
+                    <option th:each="jogo : ${jogos}" 
+                            th:value="${jogo.id}"
+                            th:text="${jogo.nome + ' | R$ ' + jogo.preco + 
+                                    ' | Estoque: ' + jogo.quantidadeEstoque}">
+                    </option>
+                </select>
+
+                <label for="quantidade">Quantidade</label>
+                <input type="number" 
+                       id="quantidade" 
+                       th:field="*{itens[0].quantidade}" 
+                       min="1" 
+                       value="1" 
+                       required>
+
+                <h2>Pagamento</h2>
+
+                <label for="formaPagamento">Forma de pagamento</label>
+                <select id="formaPagamento" 
+                        th:field="*{formaPagamento}" 
+                        required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="PIX">Pix</option>
+                    <option value="CARTAO">Cartão</option>
+                </select>
+
+                <div class="acoes-venda">
+                    <button type="submit" 
+                            class="botao-aprovar" 
+                            name="pagamentoAprovado" 
+                            value="true">
+                        Simular pagamento aprovado
+                    </button>
+
+                    <button type="submit" 
+                            class="botao-recusar" 
+                            name="pagamentoAprovado" 
+                            value="false">
+                        Simular pagamento recusado
+                    </button>
+                </div>
+
+            </form>
+
+            <a th:href="@{/vendas}" class="botao-voltar">
+                Voltar ao histórico
+            </a>
+
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/menu :: menuInferior('vendas')}"></div>
+
+</body>
+
+</html>

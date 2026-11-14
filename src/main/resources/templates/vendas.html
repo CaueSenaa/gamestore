@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vendas | GameStore</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <header class="header-dashboard">
+        <div class="logo-dashboard">
+            <h1>GameStore</h1>
+            <p>Sistema administrativo</p>
+        </div>
+    </header>
+
+    <main>
+
+        <h1>Histórico de vendas</h1>
+
+        <p>Acompanhe as vendas realizadas na loja.</p>
+
+        <section class="secao-vendas">
+
+            <div class="cabecalho-vendas">
+                <h2>Vendas registradas</h2>
+
+                <a th:href="@{/vendas/nova}" class="botao-nova-venda">
+                    + Nova Venda
+                </a>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Data</th>
+                            <th>Pagamento</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="venda : ${vendas}">
+                            <td th:text="${venda.cliente.nome}"></td>
+                            <td th:text="${#temporals.format(venda.data, 
+                                         'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${venda.formaPagamento}"></td>
+                            <td th:text="${'R$ ' + #numbers.formatDecimal(venda.total, 1, 2)}"></td>
+                            <td th:text="${venda.status}"></td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(vendas)}">
+                            <td colspan="5">
+                                Nenhuma venda registrada ainda
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div th:replace="~{fragments/menu :: menuInferior('vendas')}"></div>
+
+</body>
+</html>
+
+
+

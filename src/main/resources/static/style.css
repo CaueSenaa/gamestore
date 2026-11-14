@@ -466,6 +466,11 @@ body {
 /* Cabeçalho exclusivo do Dashboard */
 header.header-dashboard {
     padding: 20px 40px 24px;
+
+    background-image: url('/images/fundo-gamestore.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* Organização da identidade visual */
@@ -519,5 +524,239 @@ header.header-dashboard {
     background-color: #8b5cf6;
     color: #ffffff;
     box-shadow: 0 0 12px #8b5cf6;
+    transform: translateY(-2px);
+}
+
+
+/* Estilização da página de histórico de vendas */
+
+.secao-vendas {
+    margin-top: 30px;
+    padding: 24px;
+    background-color: #1c1b2e;
+    border: 1px solid #393451;
+    border-radius: 12px;
+}
+
+/* Descrição da página */
+main > p {
+    margin-bottom: 30px;
+}
+
+/* Cabeçalho da seção */
+.cabecalho-vendas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.cabecalho-vendas h2 {
+    margin: 0;
+    color: #a78bfa;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Botão de nova venda */
+main .cabecalho-vendas .botao-nova-venda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    background-color: #8b5cf6;
+    color: #ffffff;
+    border: 1px solid #8b5cf6;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+main .cabecalho-vendas .botao-nova-venda:hover {
+    background-color: #a78bfa;
+    border-color: #a78bfa;
+    color: #ffffff;
+    box-shadow: 0 0 12px #8b5cf6;
+    transform: translateY(-2px);
+}
+
+/* Área da tabela */
+.secao-vendas .tabela-responsiva {
+    width: 100%;
+    margin-top: 10px;
+    overflow-x: auto;
+    border: 1px solid #393451;
+    border-radius: 10px;
+}
+
+/* Tabela de vendas */
+.secao-vendas .tabela-responsiva table {
+    width: 100%;
+    min-width: 750px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background-color: #1c1b2e;
+}
+
+.secao-vendas th,
+.secao-vendas td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #393451;
+}
+
+.secao-vendas th {
+    background-color: #312653;
+    color: #a78bfa;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.secao-vendas td {
+    color: #e2ddf5;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+/* Distribuição das colunas */
+.secao-vendas th:nth-child(1),
+.secao-vendas td:nth-child(1) {
+    width: 22%;
+}
+
+.secao-vendas th:nth-child(2),
+.secao-vendas td:nth-child(2) {
+    width: 20%;
+    white-space: nowrap;
+}
+
+.secao-vendas th:nth-child(3),
+.secao-vendas td:nth-child(3) {
+    width: 20%;
+}
+
+.secao-vendas th:nth-child(4),
+.secao-vendas td:nth-child(4) {
+    width: 18%;
+}
+
+.secao-vendas th:nth-child(5),
+.secao-vendas td:nth-child(5) {
+    width: 20%;
+}
+
+.secao-vendas tbody tr:hover {
+    background-color: #292540;
+}
+
+.secao-vendas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsividade da página de vendas */
+@media (max-width: 600px) {
+    .secao-vendas {
+        padding: 16px;
+    }
+
+    .cabecalho-vendas {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cabecalho-vendas .botao-nova-venda {
+        align-self: flex-start;
+    }
+}
+
+/* Botão voltar na tela de nova venda */
+.formulario-venda + .botao-voltar {
+    margin-top: 24px;
+}
+
+/* Campos da tela de nova venda */
+.formulario-venda select,
+.formulario-venda input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background-color: #11111b;
+    color: #f5f3ff;
+    border: 1px solid #393451;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Texto das opções */
+.formulario-venda select option {
+    background-color: #1c1b2e;
+    color: #f5f3ff;
+}
+
+/* Destaque ao selecionar ou preencher */
+.formulario-venda select:focus,
+.formulario-venda input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.25);
+}
+
+/* Aparência dos rótulos */
+.formulario-venda label {
+    color: #c4b5fd;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Botões de pagamento */
+.acoes-venda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.acoes-venda button {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Pagamento aprovado */
+.botao-aprovar {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    border: 1px solid #8b5cf6;
+}
+
+.botao-aprovar:hover {
+    background-color: #a78bfa;
+    box-shadow: 0 0 12px #8b5cf6;
+    transform: translateY(-2px);
+}
+
+/* Pagamento recusado */
+.botao-recusar {
+    background-color: #2a2740;
+    color: #fca5a5;
+    border: 1px solid #7f3b50;
+}
+
+.botao-recusar:hover {
+    background-color: #7f3b50;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(220, 80, 100, 0.25);
     transform: translateY(-2px);
 }

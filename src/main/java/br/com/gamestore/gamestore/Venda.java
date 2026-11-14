@@ -103,7 +103,13 @@ public class Venda {
         return itens;
     }
 
+    public void adicionarItem(ItemVenda item){
+        itens.add(item);
+        item.setVenda(this);
+    }
+
     public void setItens(List<ItemVenda> itens){
         this.itens = itens;
     }
 }
+
