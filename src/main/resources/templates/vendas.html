@@ -42,6 +42,7 @@
                             <th>Cliente</th>
                             <th>Data</th>
                             <th>Pagamento</th>
+                            <th>Itens</th>
                             <th>Total</th>
                             <th>Status</th>
                         </tr>
@@ -53,12 +54,18 @@
                             <td th:text="${#temporals.format(venda.data, 
                                          'dd/MM/yyyy HH:mm')}"></td>
                             <td th:text="${venda.formaPagamento}"></td>
+                            <td>
+                                <div th:each="item : ${venda.itens}" class="item-venda-historico">
+                                    <span th:text="${item.jogo.nome}"></span>
+                                    <span th:text="${' (' + item.quantidade + 'x)'}"></span>
+                                </div>
+                            </td>
                             <td th:text="${'R$ ' + #numbers.formatDecimal(venda.total, 1, 2)}"></td>
                             <td th:text="${venda.status}"></td>
                         </tr>
 
                         <tr th:if="${#lists.isEmpty(vendas)}">
-                            <td colspan="5">
+                            <td colspan="6">
                                 Nenhuma venda registrada ainda
                             </td>
                         </tr>

@@ -595,7 +595,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 /* Tabela de vendas */
 .secao-vendas .tabela-responsiva table {
     width: 100%;
-    min-width: 750px;
+    min-width: 950px;
     table-layout: fixed;
     border-collapse: collapse;
     background-color: #1c1b2e;
@@ -621,32 +621,38 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     font-size: 14px;
 }
 
-/* Distribuição das colunas */
+/* Distribuição das seis colunas */
 .secao-vendas th:nth-child(1),
 .secao-vendas td:nth-child(1) {
-    width: 22%;
+    width: 18%;
 }
 
 .secao-vendas th:nth-child(2),
 .secao-vendas td:nth-child(2) {
-    width: 20%;
+    width: 19%;
     white-space: nowrap;
 }
 
 .secao-vendas th:nth-child(3),
 .secao-vendas td:nth-child(3) {
-    width: 20%;
+    width: 15%;
 }
 
 .secao-vendas th:nth-child(4),
 .secao-vendas td:nth-child(4) {
-    width: 18%;
+    width: 22%;
 }
 
 .secao-vendas th:nth-child(5),
 .secao-vendas td:nth-child(5) {
-    width: 20%;
+    width: 13%;
 }
+
+.secao-vendas th:nth-child(6),
+.secao-vendas td:nth-child(6) {
+    width: 13%;
+}
+
 
 .secao-vendas tbody tr:hover {
     background-color: #292540;
