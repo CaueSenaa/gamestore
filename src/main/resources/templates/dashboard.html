@@ -58,7 +58,7 @@
                     <h2>Vendas realizadas</h2>
                 </div>
 
-                <p class="indicador-pendente">Em breve</p>
+                <p th:text="${totalVendas}">0</p>
 
             </div>
 
@@ -69,7 +69,9 @@
                     <h2>Faturamento total</h2>
                 </div>
 
-                <p class="indicador-pendente">Em breve</p>
+                <p th:text="${'R$ ' + #numbers.formatDecimal          (faturamentoTotal, 1, 'POINT', 2, 'COMMA')}">
+                         R$ 0,00
+                </p>
 
             </div>
 

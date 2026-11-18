@@ -26,12 +26,16 @@
                   method="post" 
                   class="formulario-venda">
 
+             <p th:if="${erroVenda}"
+                th:text="${erroVenda}"
+                class="erro">
+            </p>
+
                 <h2>Dados da venda</h2>
 
                 <label for="cliente">Cliente</label>
                 <select id="cliente" 
-                        th:field="*{clienteId}" 
-                        required>
+                        th:field="*{clienteId}">
                     <option value="">Selecione um cliente</option>
                     <option th:each="cliente : ${clientes}" 
                             th:value="${cliente.id}" 
@@ -42,7 +46,7 @@
                 <h2>Produto</h2>
 
                 <label for="jogo">Jogo</label>
-                <select id="jogo" th:field="*{itens[0].jogoId}" required>
+                <select id="jogo" th:field="*{itens[0].jogoId}">
                     <option value="">Selecione um jogo</option>
                     <option th:each="jogo : ${jogos}" 
                             th:value="${jogo.id}"
@@ -55,16 +59,13 @@
                 <input type="number" 
                        id="quantidade" 
                        th:field="*{itens[0].quantidade}" 
-                       min="1" 
-                       value="1" 
-                       required>
+                       value="1">
 
                 <h2>Pagamento</h2>
 
                 <label for="formaPagamento">Forma de pagamento</label>
                 <select id="formaPagamento" 
-                        th:field="*{formaPagamento}" 
-                        required>
+                        th:field="*{formaPagamento}">
                     <option value="">Selecione uma opção</option>
                     <option value="PIX">Pix</option>
                     <option value="CARTAO">Cartão</option>

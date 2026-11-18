@@ -52,18 +52,35 @@ public class VendaController {
         return "formulario-venda";
     }
 
-    @PostMapping("/vendas/registrar")
+   @PostMapping("/vendas/registrar")
     public String registrarVenda(
-            @ModelAttribute RegistrarVendaRequest request,
-            @RequestParam boolean pagamentoAprovado) {
+        @ModelAttribute("request") RegistrarVendaRequest request,
+        @RequestParam boolean pagamentoAprovado,
+        Model model) {   
 
-        try {
-            vendaService.registrarVenda(request, pagamentoAprovado);
+            System.out.println("========== NOVA REQUISIÇÃO DE VENDA ==========");
+            System.out.println("Cliente ID: " + request.getClienteId());
+            System.out.println("Forma de pagamento: " + request.getFormaPagamento());
+            System.out.println("Quantidade de itens: " +
+            (request.getItens() == null ? "null" : request.getItens().size()));
+            System.out.println("Pagamento aprovado: " + pagamentoAprovado);
 
-            return "redirect:/vendas";
+    try {
+        vendaService.registrarVenda(request, pagamentoAprovado);
+        return "redirect:/vendas";
 
-        } catch (IllegalArgumentException e) {
-            return "redirect:/vendas";
+    } catch (IllegalArgumentException e) {
+
+        if (request.getItens() == null || request.getItens().isEmpty()) {
+            request.setItens(new ArrayList<>());
+            request.getItens().add(new ItemVendaRequest());
+        }
+
+        model.addAttribute("erroVenda", e.getMessage());
+        model.addAttribute("clientes", clienteRepository.findAll());
+        model.addAttribute("jogos", jogoRepository.findAll());
+
+             return "formulario-venda";
         }
     }
 

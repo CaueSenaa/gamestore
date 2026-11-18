@@ -22,8 +22,45 @@
         <a th:href="@{/jogos/novo}" class="botao-cadastrar">
             + Cadastrar jogo
         </a>
-        <p class="mensagem-vazia" th:if="${#lists.isEmpty(jogos)}">
+
+        <form th:action="@{/jogos}"
+              method="get"
+              class="formulario-pesquisa">
+            <input 
+                type="text"
+                name="pesquisa"
+                placeholder="Pesquisar por nome, gênero ou plataforma..."
+                th:value="${pesquisa}">
+
+            <button type="submit" class="botao-pesquisar" title="Pesquisar">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="22"
+                     height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16" y1="16" x2="21" y2="21"></line>
+
+                </svg>
+            </button>
+
+            <a th:href="@{/jogos}" th:if="${pesquisa != ''}">
+                Limpar
+            </a>
+        </form>
+        <p class="mensagem-vazia" 
+           th:if="${#lists.isEmpty(jogos) and !#strings.isEmpty(pesquisa)}">
             Nenhum jogo cadastrado ainda.
+        </p>
+
+        <p class="mensagem-vazia"
+           th:if="${#lists.isEmpty(jogos) and !#strings.isEmpty(pesquisa)}">
+           Nenhum jogo encontrado para essa pesquisa.
         </p>
 
         <div class="tabela-responsiva" th:if="${!#lists.isEmpty(jogos)}">

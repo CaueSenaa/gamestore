@@ -39,21 +39,29 @@ public class VendaService {
 
     public Cliente buscarCliente(Long clienteId) {
 
-        return clienteRepository.findById(clienteId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Cliente não encontrado."));
+    if (clienteId == null) {
+        throw new IllegalArgumentException("Selecione um cliente para registrar a venda.");
+    }
+
+    return clienteRepository.findById(clienteId)
+            .orElseThrow(() -> new IllegalArgumentException("Cliente não encontrado."));
     }
 
     public Jogo buscarJogoComEstoque(Long jogoId, Integer quantidadeSolicitada) {
+
+        if (jogoId == null) {
+            throw new IllegalArgumentException(
+                "Selecione um jogo para registrar a venda.");
+        }
 
         if (quantidadeSolicitada == null || quantidadeSolicitada <= 0) {
             throw new IllegalArgumentException(
                     "A quantidade solicitada deve ser maior que zero.");
         }
 
-        Jogo jogo = jogoRepository.findById(jogoId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Jogo não encontrado"));
+        Jogo jogo = jogoRepository.findByIdComBloqueio(jogoId)
+        .orElseThrow(() -> new IllegalArgumentException(
+                "Jogo não encontrado."));
 
         if (jogo.getQuantidadeEstoque() < quantidadeSolicitada) {
             throw new IllegalArgumentException(
@@ -115,9 +123,20 @@ public class VendaService {
 
         for (ItemVendaRequest itemRequest : request.getItens()) {
 
-            if (itemRequest == null || itemRequest.getJogoId() == null) {
+            if (itemRequest == null) {
                 throw new IllegalArgumentException(
-                        "Item ou identificação do jogo inválida.");
+                "Existe um item inválido na venda.");
+            }
+
+            if (itemRequest.getJogoId() == null) {
+                throw new IllegalArgumentException(
+                "Selecione um jogo para registrar a venda.");
+            }
+
+            if (itemRequest.getQuantidade() == null
+                    || itemRequest.getQuantidade() <= 0) {
+                throw new IllegalArgumentException(
+                      "A quantidade deve ser maior que zero.");
             }
 
             if (!jogosIds.add(itemRequest.getJogoId())) {

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
@@ -27,9 +28,22 @@ public class JogoController {
     }
 
     @GetMapping("/jogos")
-    public String listarJogos(Model model) {
-        List<Jogo> jogos = jogoRepository.findAll();
+    public String listarJogos(
+            @RequestParam(defaultValue = "") String pesquisa,
+            Model model) {
+
+        List<Jogo> jogos;
+
+        if (pesquisa.isBlank()){
+            jogos = jogoRepository.findAll();
+        } else {
+            jogos = jogoRepository 
+
+            .findByNomeContainingIgnoreCaseOrGeneroContainingIgnoreCaseOrPlataformaContainingIgnoreCase(pesquisa, pesquisa, pesquisa);
+        }
+
         model.addAttribute("jogos", jogos);
+        model.addAttribute("pesquisa", pesquisa);
 
         return "jogos";
     }
