@@ -1,51 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 
 <body>
 
-    <nav class="menu-inferior" th:fragment="menuInferior(paginaAtiva)">
+    <nav class="menu-lateral" th:fragment="menuLateral(paginaAtiva)">
 
-        <a th:href="@{/}" class="item-menu" th:classappend="${paginaAtiva == 'inicio' ? 'ativo' : ''}">
-            <span class="icone-menu">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                      width="24" height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round">
-                    <path d="M12 14l4-4"/>
-                    <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
-                    <path d="M12 14a2 2 0 1 0 0 .01"/>
-                </svg>
-            </span>
-            <span>Dashboard</span>
-        </a>
+        <div class="logo-menu">
+            <span class="material-symbols-rounded">sports_esports</span>
+            <h2>GameStore</h2>
+        </div>
 
-        <a th:href="@{/jogos}" class="item-menu" th:classappend="${paginaAtiva == 'jogos' ? ' ativo' : ''}">
-            <span class="icone-menu">🎮</span>
-            <span>Jogos</span>
-        </a>
+        <div class="itens-menu">
 
-        <a th:href="@{/clientes}" class="item-menu" th:classappend="${paginaAtiva == 'clientes' ? ' ativo' : ''}">
-            <span class="icone-menu">♟</span>
-            <span>Clientes</span>
-        </a>
+            <a th:href="@{/}" class="item-menu"
+                th:classappend="${paginaAtiva == 'inicio' ? ' ativo' : ''}">
+                <span class="material-symbols-rounded">home</span>
+                <span>Início</span>
+            </a>
 
-        <a th:href="@{/vendas}" class="item-menu"
-            th:classappend="${paginaAtiva == 'vendas' ? ' ativo' : ''}">
-            <span class="icone-menu">🛒</span>
-            <span>Vendas</span>
-        </a>
+            <a th:href="@{/dashboard}" class="item-menu"
+                th:classappend="${paginaAtiva == 'dashboard' ? ' ativo' : ''}">
+                <span class="material-symbols-rounded">dashboard</span>
+                <span>Dashboard</span>
+            </a>
 
-        <a href="#" class="item-menu desabilitado">
-            <span class="icone-menu">⚙</span>
+            <a th:href="@{/jogos}" class="item-menu"
+                th:classappend="${paginaAtiva == 'jogos' ? ' ativo' : ''}">
+                <span class="material-symbols-rounded">sports_esports</span>
+                <span>Jogos</span>
+            </a>
+
+            <a th:href="@{/clientes}" class="item-menu"
+                th:classappend="${paginaAtiva == 'clientes' ? ' ativo' : ''}">
+                <span class="material-symbols-rounded">group</span>
+                <span>Clientes</span>
+            </a>
+
+            <a th:href="@{/vendas}" class="item-menu"
+                th:classappend="${paginaAtiva == 'vendas' ? ' ativo' : ''}">
+                <span class="material-symbols-rounded">shopping_cart</span>
+                <span>Vendas</span>
+            </a>
+
+        </div>
+
+        <a th:href="@{/configuracoes}" class="item-menu item-menu-config"
+            th:classappend="${paginaAtiva == 'configuracoes' ? ' ativo' : ''}">
+            <span class="material-symbols-rounded">settings</span>
             <span>Configurações</span>
         </a>
 
     </nav>
 
 </body>
-
 </html>

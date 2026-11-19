@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
+
+    <title>GameStore | Início</title>
+</head>
+
+<body>
+
+    <main class="pagina-inicio">
+
+        <!-- Banner de boas-vindas -->
+        <section class="banner-inicio">
+
+            <div class="conteudo-banner">
+                <span class="subtitulo-banner">PAINEL ADMINISTRATIVO</span>
+
+                <h1>Bem-vindo ao <span>GameStore!</span></h1>
+
+                <p>Painel de Controle e Gestão da sua Loja de Jogos</p>
+            </div>
+
+            <span class="material-symbols-rounded icone-banner">
+                sports_esports
+            </span>
+
+        </section>
+
+        <!-- Acessos rápidos -->
+        <section class="secao-inicio">
+
+            <h2>Acessos rápidos</h2>
+
+            <div class="acessos-rapidos">
+
+                <a th:href="@{/vendas/nova}" class="card-acesso">
+                    <span class="material-symbols-rounded icone-venda">
+                        shopping_cart
+                    </span>
+                    <h3>Registrar Nova Venda</h3>
+                    <p>Realize uma nova venda</p>
+                </a>
+
+                <a th:href="@{/jogos/novo}" class="card-acesso">
+                    <span class="material-symbols-rounded icone-jogo">
+                        sports_esports
+                    </span>
+                    <h3>Cadastrar Novo Jogo</h3>
+                    <p>Adicione um jogo ao catálogo</p>
+                </a>
+
+                <a th:href="@{/clientes/novo}" class="card-acesso">
+                    <span class="material-symbols-rounded icone-cliente">
+                        person
+                    </span>
+                    <h3>Cadastrar Cliente</h3>
+                    <p>Adicione um novo cliente</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Movimentações e alertas -->
+        <div class="conteudo-inicio">
+
+
+            <section class="secao-inicio movimentacoes">
+                <h2>Últimas movimentações</h2>
+
+                <div class="card-inicio">
+
+                    <div th:if="${#lists.isEmpty(ultimasVendas)}">
+                        <p>Nenhuma venda aprovada registrada ainda.</p>
+                    </div>
+
+                    <div th:unless="${#lists.isEmpty(ultimasVendas)}">
+
+                        <div class="movimentacao-item" th:each="venda : ${ultimasVendas}">
+
+                            <div class="movimentacao-info">
+                                <h3 th:text="${venda.cliente.nome}">
+                                    Nome do cliente
+                                </h3>
+
+                                <p th:text="${#temporals.format(venda.data, 'dd/MM/yyyy HH:mm')}">
+                                    Data da venda
+                                </p>
+                            </div>
+
+                            <div class="movimentacao-valor">
+                                <strong
+                                    th:text="${'R$ ' + #numbers.formatDecimal(venda.total, 1, 'POINT', 2, 'COMMA')}">
+                                    R$ 0,00
+                                </strong>
+
+                                <span class="status-aprovada">Aprovada</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="secao-inicio alertas">
+                <h2>Alertas e notificações</h2>
+
+                <div class="card-inicio">
+                    <p>Em breve: alertas de estoque baixo e informações importantes.</p>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Menu inferior-->
+    <div th:replace="~{fragments/menu :: menuLateral('inicio')}"></div>
+
+</body>
+
+</html>

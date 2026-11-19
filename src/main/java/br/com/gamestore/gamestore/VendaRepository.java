@@ -16,6 +16,9 @@ public interface VendaRepository extends JpaRepository<Venda, Long> {
 
     long countByStatus(String status);
 
+    @EntityGraph(attributePaths = {"cliente"})
+    List<Venda> findTop5ByStatusOrderByDataDescIdDesc(String status);
+
     @Query("SELECT COALESCE(SUM(v.total), 0) FROM Venda v WHERE v.status = :status")
     BigDecimal somarTotalPorStatus(@Param("status") String status);
 }

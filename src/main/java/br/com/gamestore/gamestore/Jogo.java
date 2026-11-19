@@ -29,7 +29,7 @@ public class Jogo {
     @NotBlank(message = "A plataforma é obrigatória.")
     private String plataforma;
 
-    @NotBlank (message = "o gênero é obrigatório.")
+    @NotBlank(message = "o gênero é obrigatório.")
     private String genero;
 
     private String descricao;

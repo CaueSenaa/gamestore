@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
+
+    <title>GameStore | Configurações</title>
+</head>
+
+<body>
+
+    <div th:replace="~{fragments/menu :: menuLateral('configuracoes')}"></div>
+
+    <header class="header-dashboard header-configuracoes">
+        <div class="logo-dashboard">
+            <h1>GameStore</h1>
+            <p>Configurações do sistema</p>
+        </div>
+    </header>
+
+    <main class="container-configuracoesS">
+
+        <a th:href="@{/}" class="botao-flutuante-voltar" title="Voltar ao dashboard">
+            <span class="material-symbols-rounded">arrow_back</span>
+        </a>
+
+        <section class="secao-configuracao">
+            <h2>
+                <span class="material-symbols-rounded" aria-hidden="true">store</span>
+                Informações da loja
+            </h2>
+            <p>Conheça um pouco mais sobre o sistema GameStore</p>
+
+            <div class="card-configuracao">
+                <h3>Identificação</h3>
+                <p><strong>Nome:</strong> GameStore</p>
+                <p><strong>Tipo:</strong> Sistema administrativo</p>
+                <p><strong>Finalidade:</strong> Gerenciamento de jogos, clientes e vendas.</p>
+            </div>
+        </section>
+
+        <section class="secao-configuracao">
+            <h2>
+                <span class="material-symbols-rounded" aria-hidden="true">palette</span>
+                Aparência
+            </h2>
+            <p>Identidade visual utilizada no sistema.</p>
+
+            <div class="card-configuracao">
+                <p><strong>Tema:</strong> Escuro</p>
+                <p><strong>Cor principal:</strong> Roxo</p>
+                <p><strong>estilo:</strong> Gaming / Neon</p>
+            </div>
+        </section>
+
+        <section class="secao-configuracao">
+            <h2>
+                <span class="material-symbols-rounded" aria-hidden="true">developer_mode</span>
+                Informações técnicas
+            </h2>
+            <p>Informações técnicas da aplicação.</p>
+
+            <div class="card-configuracao">
+                <p><strong>Aplicação:</strong> GameStore</p>
+
+                <div class="tecnologias">
+
+                    <div class="tecnologia-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                             alt="Logo Java">
+                        <div>
+                            <h4>Java 17</h4>
+                            <p>Linguagem de programação</p>
+                        </div>
+                    </div>
+
+                    <div class="tecnologia-item">
+                        <img src="https://cdn.simpleicons.org/springboot" alt="Logo Spring Boot">
+                        <div>
+                            <h4>Spring Boot</h4>
+                            <p>Framework da aplicação</p>
+                        </div>
+                    </div>
+
+                    <div class="tecnologia-item">
+                        <img src="https://cdn.simpleicons.org/thymeleaf" alt="Logo Thymeleaf">
+                        <div>
+                            <h4>Thymeleaf</h4>
+                            <p>Template engine</p>
+                        </div>
+                    </div>
+
+                    <div class="tecnologia-item">
+                        <img src="https://cdn.simpleicons.org/mysql" alt="Logo MySQL">
+                        <div>
+                            <h4>MySQL</h4>
+                            <p>Banco de dados</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
