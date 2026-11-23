@@ -949,48 +949,6 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     font-size: 12px;
 }
 
-
-/* ========================================
-   BOTÃO FLUTUANTE DE VOLTAR
-======================================== */
-
-.botao-flutuante-voltar {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 1000;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 52px;
-    height: 52px;
-
-    background-color: #8b5cf6;
-    color: #ffffff;
-
-    border: 1px solid #a78bfa;
-    border-radius: 50%;
-
-    text-decoration: none;
-
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
-
-    transition: 0.3s ease;
-}
-
-.botao-flutuante-voltar:hover {
-    background-color: #7c3aed;
-    transform: translateY(-4px);
-    box-shadow: 0 0 22px rgba(139, 92, 246, 0.7);
-}
-
-.botao-flutuante-voltar .material-symbols-rounded {
-    font-size: 26px;
-}
-
-
 /* ========================================
    PÁGINA INICIAL
 ======================================== */
@@ -1282,13 +1240,6 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 
     .tecnologias {
         grid-template-columns: 1fr;
-    }
-
-    .botao-flutuante-voltar {
-        right: 16px;
-        bottom: 18px;
-        width: 46px;
-        height: 46px;
     }
 
     .indicadores {
