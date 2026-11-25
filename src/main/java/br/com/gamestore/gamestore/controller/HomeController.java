@@ -28,8 +28,23 @@ public class HomeController {
     @GetMapping("/")
     public String exibirInicio(Model model) {
 
+         // Últimas vendas aprovadas
         model.addAttribute("ultimasVendas",
                 vendaRepository.findTop5ByStatusOrderByDataDescIdDesc("APROVADA"));
+
+        // Alertas de estoque
+        model.addAttribute("estoqueZerado",
+                jogoRepository.findByQuantidadeEstoque(0));
+
+        model.addAttribute("estoqueBaixo",
+                jogoRepository.findByQuantidadeEstoqueBetween(1, 3));
+
+        // Notificações de vendas e clientes
+        model.addAttribute("vendasRecentes",
+            vendaRepository.findTop3ByStatusOrderByDataDescIdDesc("APROVADA"));
+
+        model.addAttribute("clientesRecentes",
+            clienteRepository.findTop3ByOrderByIdDesc());
 
         return "inicio";
     }

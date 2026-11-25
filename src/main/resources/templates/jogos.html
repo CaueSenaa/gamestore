@@ -87,7 +87,7 @@
 
                         <td class="acoes">
                             <a th:href="@{/jogos/editar/{id}(id=${jogo.id})}">
-                                Editar
+                                <span class="material-symbols-rounded">edit</span>
                             </a>
 
                             <form th:action="@{/jogos/excluir/{id}(id=${jogo.id})}" method="post"

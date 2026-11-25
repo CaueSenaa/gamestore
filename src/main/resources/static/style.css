@@ -1171,6 +1171,19 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     font-weight: 600;
 }
 
+.movimentacao-jogos {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.movimentacao-jogos p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #b5a8d8;
+}
+
 
 /* Área de alertas */
 
@@ -1180,6 +1193,177 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     gap: 12px;
 }
 
+
+
+/* Alertas e notificações */
+.card-inicio:has(.alerta-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.alerta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+}
+
+.alerta-item > .material-symbols-rounded {
+    font-size: 25px;
+}
+
+.alerta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.alerta-info strong {
+    font-size: 0.95rem;
+}
+
+.alerta-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.alerta-info small {
+    font-size: 0.8rem;
+    color: #b5a8d8;
+}
+
+/* Estoque zerado */
+.alerta-zerado {
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+.alerta-zerado > .material-symbols-rounded,
+.alerta-zerado strong {
+    color: #f87171;
+}
+
+/* Estoque baixo */
+.alerta-baixo {
+    background: rgba(234, 179, 8, 0.10);
+    border-color: rgba(234, 179, 8, 0.45);
+}
+
+.alerta-baixo > .material-symbols-rounded,
+.alerta-baixo strong {
+    color: #facc15;
+}
+
+/* Nenhum alerta */
+.alerta-vazio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.alerta-vazio .material-symbols-rounded {
+    color: #4ade80;
+    font-size: 25px;
+}
+
+.alerta-vazio p {
+    margin: 0;
+    color: #b5a8d8;
+    font-size: 0.9rem;
+}
+
+
+/* Lista de notificações */
+.notificacao-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid;
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.notificacao-item:last-child {
+    margin-bottom: 0;
+}
+
+.notificacao-item > .material-symbols-rounded {
+    font-size: 25px;
+}
+
+.notificacao-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.notificacao-info strong {
+    font-size: 0.95rem;
+}
+
+.notificacao-info p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.notificacao-info small {
+    color: #b5a8d8;
+    font-size: 0.8rem;
+}
+
+/* Venda aprovada */
+.notificacao-venda {
+    background: rgba(59, 130, 246, 0.10);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.notificacao-venda > .material-symbols-rounded,
+.notificacao-venda strong {
+    color: #60a5fa;
+}
+
+/* Novo cliente */
+.notificacao-cliente {
+    background: rgba(168, 85, 247, 0.10);
+    border-color: rgba(168, 85, 247, 0.45);
+}
+
+.notificacao-cliente > .material-symbols-rounded,
+.notificacao-cliente strong {
+    color: #c084fc;
+}
+
+
+/* Nenhum alerta */
+.alerta-vazio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.alerta-vazio .material-symbols-rounded {
+    color: #4ade80;
+    font-size: 25px;
+}
+
+.alerta-vazio p {
+    margin: 0;
+    color: #b5a8d8;
+    font-size: 0.9rem;
+}
 
 /* ========================================
    RESPONSIVIDADE
@@ -1399,4 +1583,12 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 /* Ajuste exclusivo do cabeçalho de Configurações */
 header.header-configuracoes {
     background-position: right center;
+}
+
+/* ========================================
+   PÁGINAS SEM MENU LATERAL
+======================================== */
+
+body.pagina-sem-menu {
+    padding-left: 0;
 }

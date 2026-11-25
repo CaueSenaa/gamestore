@@ -49,7 +49,7 @@
 
                         <td class="acoes">
                             <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}">
-                                Editar
+                                <span class="material-symbols-rounded">edit</span>
                             </a>
 
                             <form th:action="@{/clientes/excluir/{id}(id=${cliente.id})}" method="post">

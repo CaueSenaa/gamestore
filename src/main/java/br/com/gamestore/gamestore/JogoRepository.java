@@ -20,4 +20,9 @@ public interface JogoRepository extends JpaRepository<Jogo, Long> {
                      String genero,
                      String plataforma
     );
+
+    List<Jogo> findByQuantidadeEstoque(Integer quantidadeEstoque);
+
+    List<Jogo> findByQuantidadeEstoqueBetween(Integer minimo, Integer maximo);
+
 }

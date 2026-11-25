@@ -95,6 +95,15 @@
                                 </p>
                             </div>
 
+                            <div class="movimentacao-jogos">
+
+                                <p th:each="item : ${venda.itens}"
+                                    th:text="${item.jogo.nome + ' (' + item.quantidade + 'x)'}">
+                                    Nome do jogo (1x)
+                                </p>
+
+                            </div>
+
                             <div class="movimentacao-valor">
                                 <strong
                                     th:text="${'R$ ' + #numbers.formatDecimal(venda.total, 1, 'POINT', 2, 'COMMA')}">
@@ -111,13 +120,104 @@
                 </div>
             </section>
 
+
             <section class="secao-inicio alertas">
                 <h2>Alertas e notificações</h2>
 
                 <div class="card-inicio">
-                    <p>Em breve: alertas de estoque baixo e informações importantes.</p>
+
+                    <!-- Últimas vendas -->
+                    <div th:each="venda : ${vendasRecentes}"
+                         class="notificacao-item notificacao-venda">
+
+                        <span class="material-symbols-rounded">shopping_cart</span>
+
+                        <div class="notificacao-info">
+                            <strong>Venda aprovada</strong>
+
+                            <p th:text="${venda.cliente.nome}">
+                                Nome do cliente
+                            </p>
+
+                            <small>
+                                <span th:text="${#temporals.format(venda.data, 'dd/MM/yyyy HH:mm')}">
+                                    Data da venda
+                                </span>
+                                ·
+                                <span th:text="${'R$ ' + #numbers.formatDecimal(venda.total, 1, 'POINT', 2, 'COMMA')}">
+                                    R$ 0,00
+                                </span>
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Novos clientes -->
+                    <div th:each="cliente : ${clientesRecentes}"
+                         class="notificacao-item notificacao-cliente">
+
+                        <span class="material-symbols-rounded">person_add</span>
+
+                        <div class="notificacao-info">
+                            <strong>Novo cliente cadastrado</strong>
+
+                            <p th:text="${cliente.nome}">
+                                Nome do cliente
+                            </p>
+
+                            <small th:text="${cliente.email}">
+                                email@exemplo.com
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Estoque zerado -->
+                    <div th:each="jogo : ${estoqueZerado}"
+                         class="notificacao-item alerta-zerado">
+
+                        <span class="material-symbols-rounded">error</span>
+
+                        <div class="notificacao-info">
+                            <strong>Estoque zerado</strong>
+
+                            <p th:text="${jogo.nome}">Nome do jogo</p>
+
+                            <small>Este jogo está sem unidades disponíveis.</small>
+                        </div>
+                    </div>
+
+                    <!-- Estoque baixo -->
+                    <div th:each="jogo : ${estoqueBaixo}"
+                         class="notificacao-item alerta-baixo">
+
+                        <span class="material-symbols-rounded">warning</span>
+
+                        <div class="notificacao-info">
+                            <strong>Estoque baixo</strong>
+
+                            <p th:text="${jogo.nome}">Nome do jogo</p>
+
+                            <small>
+                                Restam
+                                <span th:text="${jogo.quantidadeEstoque}">2</span>
+                                unidades disponíveis.
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Nenhuma notificação -->
+                    <div th:if="${#lists.isEmpty(vendasRecentes)
+                         and #lists.isEmpty(clientesRecentes)
+                         and #lists.isEmpty(estoqueZerado)
+                         and #lists.isEmpty(estoqueBaixo)}" class="alerta-vazio">
+
+                        <span class="material-symbols-rounded">check_circle</span>
+
+                        <p>Nenhuma notificação no momento.</p>
+                    </div>
+
                 </div>
             </section>
+
 
         </div>
 
