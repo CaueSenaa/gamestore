@@ -3,7 +3,6 @@
 ======================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Space+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
-
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
 
 
@@ -80,9 +79,12 @@ header p {
 }
 
 main {
-    max-width: 1100px;
+    width: 100%;
+    max-width: 1300px;
+    min-width: 0;
     margin: 35px auto;
-    padding: 0 24px;
+    padding: 0 32px;
+    box-sizing: border-box;
 }
 
 main h1 {
@@ -393,23 +395,25 @@ form button:hover {
     background-color: #8b5cf6;
 }
 
-.item-menu-config{
+.item-menu-config {
     margin-top: auto;
 }
 
 
 /* ========================================
-   DASHBOARD
+   DASHBOARD: INDICADORES
 ======================================== */
 
 .indicadores {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    width: 100%;
     margin-top: 30px;
 }
 
 .card-indicador {
+    min-width: 0;
     padding: 25px;
     background-color: #1c1b2e;
     border: 1px solid #393451;
@@ -822,9 +826,10 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 ======================================== */
 
 .container-configuracoes {
+    width: calc(100% - 48px);
     max-width: 1100px;
     margin: 35px auto;
-    padding: 0 24px;
+    padding: 0;
 }
 
 .secao-configuracao {
@@ -949,14 +954,16 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     font-size: 12px;
 }
 
+
 /* ========================================
    PÁGINA INICIAL
 ======================================== */
 
 .pagina-inicio {
+    width: calc(100% - 48px);
     max-width: 1200px;
     margin: 35px auto;
-    padding: 0 24px;
+    padding: 0;
 }
 
 
@@ -1090,7 +1097,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 
 .conteudo-inicio {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 20px;
 }
 
@@ -1193,9 +1200,6 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     gap: 12px;
 }
 
-
-
-/* Alertas e notificações */
 .card-inicio:has(.alerta-item) {
     display: flex;
     flex-direction: column;
@@ -1240,6 +1244,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 /* Estoque zerado */
+
 .alerta-zerado {
     background: rgba(239, 68, 68, 0.10);
     border-color: rgba(239, 68, 68, 0.45);
@@ -1251,6 +1256,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 /* Estoque baixo */
+
 .alerta-baixo {
     background: rgba(234, 179, 8, 0.10);
     border-color: rgba(234, 179, 8, 0.45);
@@ -1262,6 +1268,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 /* Nenhum alerta */
+
 .alerta-vazio {
     display: flex;
     align-items: center;
@@ -1282,6 +1289,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 
 
 /* Lista de notificações */
+
 .notificacao-item {
     display: flex;
     align-items: flex-start;
@@ -1324,6 +1332,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 /* Venda aprovada */
+
 .notificacao-venda {
     background: rgba(59, 130, 246, 0.10);
     border-color: rgba(59, 130, 246, 0.45);
@@ -1335,6 +1344,7 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 /* Novo cliente */
+
 .notificacao-cliente {
     background: rgba(168, 85, 247, 0.10);
     border-color: rgba(168, 85, 247, 0.45);
@@ -1346,32 +1356,281 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 
-/* Nenhum alerta */
-.alerta-vazio {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 0;
-}
-
-.alerta-vazio .material-symbols-rounded {
-    color: #4ade80;
-    font-size: 25px;
-}
-
-.alerta-vazio p {
-    margin: 0;
-    color: #b5a8d8;
-    font-size: 0.9rem;
-}
-
 /* ========================================
-   RESPONSIVIDADE
+   GRÁFICOS DO DASHBOARD
 ======================================== */
 
-/* Tablets e telas intermediárias */
+.secao-graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.card-grafico {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 18px;
+
+    background: #242033;
+    border: 1px solid #55447d;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-grafico h2 {
+    margin: 0 0 8px;
+    color: #c4b5fd;
+    font-size: 19px;
+}
+
+.card-grafico p {
+    margin: 0 0 20px;
+    color: #aaa4bd;
+    font-size: 13px;
+    font-style: normal;
+}
+
+.area-grafico {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.area-grafico canvas {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ========================================
+   NOTIFICAÇÕES TOAST
+======================================== */
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    min-width: 280px;
+    max-width: 420px;
+    padding: 16px 20px;
+
+    color: #ffffff;
+    background: #242033;
+    border: 1px solid #55447d;
+    border-left: 5px solid #a78bfa;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+    animation: toastEntrada 0.3s ease;
+}
+
+.toast.sucesso {
+    border-left-color: #22c55e;
+}
+
+.toast.aviso {
+    border-left-color: #eab308;
+}
+
+.toast.erro {
+    border-left-color: #ef4444;
+}
+
+.toast-mensagem {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.toast-fechar {
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.toast-fechar:hover {
+    color: #a78bfa;
+}
+
+.toast-saindo {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ========================================
+   MODAL DE CONFIRMAÇÃO
+======================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-overlay.modal-ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+
+    color: #ffffff;
+    background: #242033;
+    border: 1px solid #55447d;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+
+    transform: translateY(15px);
+    transition: transform 0.25s ease;
+}
+
+.modal-ativo .modal-conteudo {
+    transform: translateY(0);
+}
+
+.modal-conteudo h2 {
+    margin: 0 0 12px;
+    color: #c4b5fd;
+    font-size: 21px;
+}
+
+.modal-conteudo p {
+    margin-bottom: 25px;
+    color: #d1d5db;
+    line-height: 1.5;
+}
+
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.botao-cancelar,
+.botao-confirmar {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.botao-cancelar {
+    color: #ffffff;
+    background: #454052;
+}
+
+.botao-cancelar:hover {
+    background: #5b566b;
+}
+
+.botao-confirmar {
+    color: #ffffff;
+    background: #7c3aed;
+}
+
+.botao-confirmar:hover {
+    background: #6d28d9;
+}
+
+
+/* ========================================
+   PÁGINAS SEM MENU LATERAL
+======================================== */
+
+body.pagina-sem-menu {
+    padding-left: 0;
+}
+
+
+/* ========================================
+   AJUSTE DO CABEÇALHO DE CONFIGURAÇÕES
+======================================== */
+
+header.header-configuracoes {
+    background-position: right center;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE: TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .secao-graficos {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 800px) {
+
+    body {
+        padding-left: 210px;
+    }
+
+    .menu-lateral {
+        width: 210px;
+    }
+
+    .logo-menu h2 {
+        font-size: 20px;
+    }
+
+    .item-menu {
+        padding: 13px 12px;
+        font-size: 13px;
+    }
 
     .acessos-rapidos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1383,17 +1642,54 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 }
 
 
-/* Celulares */
+/* ========================================
+   RESPONSIVIDADE: CELULARES
+======================================== */
 
 @media (max-width: 650px) {
+
+    body {
+        padding-left: 68px;
+    }
+
+    .menu-lateral {
+        width: 68px;
+        padding: 20px 8px;
+    }
+
+    .logo-menu {
+        padding: 8px 0 24px;
+        margin-bottom: 20px;
+    }
+
+    .logo-menu h2 {
+        display: none;
+    }
+
+    .itens-menu {
+        gap: 12px;
+    }
+
+    .item-menu {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .item-menu > span:last-child {
+        display: none;
+    }
+
+    .item-menu .material-symbols-rounded {
+        font-size: 25px;
+    }
 
     header {
         padding: 22px;
     }
 
     main {
+        width: calc(100% - 28px);
         margin-top: 25px;
-        padding: 0 14px;
     }
 
     table {
@@ -1406,8 +1702,8 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     }
 
     .container-configuracoes {
+        width: calc(100% - 28px);
         margin: 25px auto;
-        padding: 0 14px;
     }
 
     .secao-configuracao {
@@ -1465,16 +1761,50 @@ main .cabecalho-vendas .botao-nova-venda:hover {
     .cabecalho-vendas .botao-nova-venda {
         align-self: flex-start;
     }
+
+    .toast {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        min-width: unset;
+        max-width: unset;
+    }
+
+    .modal-conteudo {
+        padding: 22px;
+    }
+
+    .modal-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .modal-acoes button {
+        width: 100%;
+    }
+
+    .secao-graficos {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grafico {
+        padding: 16px;
+    }
+
+    .area-grafico {
+        height: 240px;
+    }
 }
 
 
-/* Celulares menores */
+/* ========================================
+   RESPONSIVIDADE: CELULARES MENORES
+======================================== */
 
 @media (max-width: 550px) {
 
     .pagina-inicio {
+        width: calc(100% - 28px);
         margin: 25px auto;
-        padding: 0 14px;
     }
 
     .banner-inicio {
@@ -1514,81 +1844,20 @@ main .cabecalho-vendas .botao-nova-venda:hover {
 
 
 /* ========================================
-   RESPONSIVIDADE DO MENU LATERAL
+   AJUSTES FINAIS DE LARGURA
 ======================================== */
 
-/* Tablets */
+@media (max-width: 400px) {
 
-@media (max-width: 800px) {
-
-    body {
-        padding-left: 210px;
-    }
-
-    .menu-lateral {
-        width: 210px;
-    }
-
-    .logo-menu h2 {
-        font-size: 20px;
-    }
-
-    .item-menu {
-        padding: 13px 12px;
-        font-size: 13px;
-    }
-}
-
-
-/* Celulares */
-
-@media (max-width: 650px) {
-
-    body {
-        padding-left: 68px;
-    }
-
-    .menu-lateral {
-        width: 68px;
-        padding: 20px 8px;
-    }
-
-    .logo-menu {
-        padding: 8px 0 24px;
-        margin-bottom: 20px;
-    }
-
-    .logo-menu h2 {
-        display: none;
-    }
-
-    .itens-menu {
-        gap: 12px;
-    }
-
-    .item-menu {
-        justify-content: center;
-        padding: 13px 5px;
-    }
-
-    .item-menu > span:last-child {
-        display: none;
-    }
-
-    .item-menu .material-symbols-rounded {
+    .card-indicador p {
         font-size: 25px;
     }
-}
 
-/* Ajuste exclusivo do cabeçalho de Configurações */
-header.header-configuracoes {
-    background-position: right center;
-}
+    .card-grafico h2 {
+        font-size: 17px;
+    }
 
-/* ========================================
-   PÁGINAS SEM MENU LATERAL
-======================================== */
-
-body.pagina-sem-menu {
-    padding-left: 0;
+    .area-grafico {
+        height: 220px;
+    }
 }

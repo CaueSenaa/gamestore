@@ -48,10 +48,13 @@
                 <label for="jogo">Jogo</label>
                 <select id="jogo" th:field="*{itens[0].jogoId}">
                     <option value="">Selecione um jogo</option>
-                    <option th:each="jogo : ${jogos}"
-                            th:value="${jogo.id}"
-                            th:text="${jogo.nome + ' | R$ ' + jogo.preco +
-                                    ' | Estoque: ' + jogo.quantidadeEstoque}">
+                        <option th:each="jogo : ${jogos}"
+                                th:value="${jogo.id}"
+                                th:text="${jogo.nome + ' | R$ ' + jogo.preco + ' | Estoque: ' +
+                                jogo.quantidadeEstoque}"
+                                th:data-preco="${jogo.preco}"
+                                th:data-estoque="${jogo.quantidadeEstoque}">
+                        </option>
                     </option>
                 </select>
 
@@ -59,16 +62,24 @@
                 <input type="number"
                        id="quantidade"
                        th:field="*{itens[0].quantidade}"
+                       min="1"
                        value="1">
+
+                <div class="resumo-venda">
+                    <p>PreÃ§o unitÃ¡rio: <strong id="precoUnitario">R$ 0,00</strong></p>
+                    <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
+                    <p>Total: <strong id="totalVenda">R$ 0,00</strong></p>
+                    <p id="mensagemEstoque" role="status"></p>
+                </div>
 
                 <h2>Pagamento</h2>
 
                 <label for="formaPagamento">Forma de pagamento</label>
                 <select id="formaPagamento"
                         th:field="*{formaPagamento}">
-                    <option value="">Selecione uma opção</option>
+                    <option value="">Selecione uma opÃ§Ã£o</option>
                     <option value="PIX">Pix</option>
-                    <option value="CARTAO">Cartão</option>
+                    <option value="CARTAO">CartÃ£o</option>
                 </select>
 
                 <div class="acoes-venda">
@@ -90,11 +101,11 @@
             </form>
 
             <a th:href="@{/vendas}" class="botao-voltar">
-                Voltar ao histórico
+                Voltar ao histÃ³rico
             </a>
 
         </section>
     </main>
+    <script th:src="@{/js/venda.js}" defer></script>
 </body>
-
 </html>

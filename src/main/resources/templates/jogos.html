@@ -10,15 +10,15 @@
 
 <body>
     <header class="header-dashboard">
-    <div class="logo-dashboard">
-        <h1>GameStore</h1>
-        <p>Sistema administrativo</p>
-    </div>
+        <div class="logo-dashboard">
+            <h1>GameStore</h1>
+            <p>Sistema administrativo</p>
+        </div>
     </header>
 
 
     <main>
-        <h2>Catálogo de Jogos</h2>
+        <h2>CatÃ¡logo de Jogos</h2>
         <a th:href="@{/jogos/novo}" class="botao-cadastrar">
             + Cadastrar jogo
         </a>
@@ -26,22 +26,14 @@
         <form th:action="@{/jogos}"
               method="get"
               class="formulario-pesquisa">
-            <input 
-                type="text"
-                name="pesquisa"
-                placeholder="Pesquisar por nome, gênero ou plataforma..."
-                th:value="${pesquisa}">
+            <input type="text"
+                   name="pesquisa"
+                   placeholder="Pesquisar por nome, gÃªnero ou plataforma..."
+                   th:value="${pesquisa}">
 
             <button type="submit" class="botao-pesquisar" title="Pesquisar">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="22"
-                     height="22"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 
                     <circle cx="11" cy="11" r="7"></circle>
                     <line x1="16" y1="16" x2="21" y2="21"></line>
@@ -53,14 +45,14 @@
                 Limpar
             </a>
         </form>
-        <p class="mensagem-vazia" 
+        <p class="mensagem-vazia"
            th:if="${#lists.isEmpty(jogos) and !#strings.isEmpty(pesquisa)}">
             Nenhum jogo cadastrado ainda.
         </p>
 
         <p class="mensagem-vazia"
            th:if="${#lists.isEmpty(jogos) and !#strings.isEmpty(pesquisa)}">
-           Nenhum jogo encontrado para essa pesquisa.
+            Nenhum jogo encontrado para essa pesquisa.
         </p>
 
         <div class="tabela-responsiva" th:if="${!#lists.isEmpty(jogos)}">
@@ -69,11 +61,11 @@
                 <thead>
                     <tr>
                         <th>Nome</th>
-                        <th>Preço</th>
+                        <th>PreÃ§o</th>
                         <th>Plataforma</th>
-                        <th>Gênero</th>
+                        <th>GÃªnero</th>
                         <th>Estoque</th>
-                        <th>Ações</th>
+                        <th>AÃ§Ãµes</th>
                     </tr>
                 </thead>
 
@@ -82,7 +74,7 @@
                         <td th:text="${jogo.nome}">Nome do jogo</td>
                         <td th:text="${jogo.preco}">0.00</td>
                         <td th:text="${jogo.plataforma}">Plataforma</td>
-                        <td th:text="${jogo.genero}">Gênero</td>
+                        <td th:text="${jogo.genero}">GÃªnero</td>
                         <td th:text="${jogo.quantidadeEstoque}">0</td>
 
                         <td class="acoes">
@@ -90,8 +82,9 @@
                                 <span class="material-symbols-rounded">edit</span>
                             </a>
 
-                            <form th:action="@{/jogos/excluir/{id}(id=${jogo.id})}" method="post"
-                                onsubmit="return confirm('Tem certeza que deseja excluir este jogo?');">
+                            <form th:action="@{/jogos/excluir/{id}(id=${jogo.id})}"
+                                  method="post"
+                                  onsubmit="return confirmarExclusao(event, this);">
 
                                 <button type="submit" class="botao-excluir">Excluir</button>
                             </form>
@@ -103,7 +96,31 @@
         </div>
 
     </main>
-    <div th:replace="~{fragments/menu :: menuLateral('jogos')}"></div>
-</body>
 
+    <div id="modalConfirmacao" class="modal-overlay">
+        <div class="modal-conteudo">
+            <h2>Confirmar exclusÃ£o</h2>
+
+            <p>Tem certeza de que deseja excluir este jogo?</p>
+
+            <div class="modal-acoes">
+                <button type="button"
+                        class="botao-cancelar"
+                        onclick="fecharModal()">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="botao-confirmar"
+                        onclick="executarExclusao()">
+                    Sim, excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/menu :: menuLateral('jogos')}"></div>
+
+    <script th:src="@{/js/modal.js}" defer></script>
+</body>
 </html>

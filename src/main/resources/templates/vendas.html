@@ -21,7 +21,7 @@
 
     <main>
 
-        <h1>Histórico de vendas</h1>
+        <h1>HistÃ³rico de vendas</h1>
 
         <p>Acompanhe as vendas realizadas na loja.</p>
 
@@ -51,7 +51,7 @@
                     <tbody>
                         <tr th:each="venda : ${vendas}">
                             <td th:text="${venda.cliente.nome}"></td>
-                            <td th:text="${#temporals.format(venda.data, 
+                            <td th:text="${#temporals.format(venda.data,
                                          'dd/MM/yyyy HH:mm')}"></td>
                             <td th:text="${venda.formaPagamento}"></td>
                             <td>
@@ -77,7 +77,24 @@
 
     </main>
 
+    <div th:if="${toastMensagem}"
+         class="toast"
+         th:classappend="${toastTipo}"
+         id="toast">
+
+    <span class="toast-mensagem" th:text="${toastMensagem}"></span>
+
+    <button type="button"
+            class="toast-fechar"
+            onclick="fecharToast()">
+        &times;
+    </button>
+
+    </div>
+
     <div th:replace="~{fragments/menu :: menuLateral('vendas')}"></div>
+
+    <script th:src="@{/js/toast.js}" defer></script>
 
 </body>
 </html>

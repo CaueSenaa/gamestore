@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import br.com.gamestore.gamestore.ClienteRepository;
 import br.com.gamestore.gamestore.JogoRepository;
@@ -52,35 +53,49 @@ public class VendaController {
         return "formulario-venda";
     }
 
-   @PostMapping("/vendas/registrar")
+    @PostMapping("/vendas/registrar")
     public String registrarVenda(
-        @ModelAttribute("request") RegistrarVendaRequest request,
-        @RequestParam boolean pagamentoAprovado,
-        Model model) {   
+            @ModelAttribute("request") RegistrarVendaRequest request,
+            @RequestParam boolean pagamentoAprovado,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-            System.out.println("========== NOVA REQUISIÇÃO DE VENDA ==========");
-            System.out.println("Cliente ID: " + request.getClienteId());
-            System.out.println("Forma de pagamento: " + request.getFormaPagamento());
-            System.out.println("Quantidade de itens: " +
-            (request.getItens() == null ? "null" : request.getItens().size()));
-            System.out.println("Pagamento aprovado: " + pagamentoAprovado);
+        System.out.println("========== NOVA REQUISIÇÃO DE VENDA ==========");
+        System.out.println("Cliente ID: " + request.getClienteId());
+        System.out.println("Forma de pagamento: " + request.getFormaPagamento());
+        System.out.println("Quantidade de itens: " +
+                (request.getItens() == null ? "null" : request.getItens().size()));
+        System.out.println("Pagamento aprovado: " + pagamentoAprovado);
 
-    try {
-        vendaService.registrarVenda(request, pagamentoAprovado);
-        return "redirect:/vendas";
+        try {
+            vendaService.registrarVenda(request, pagamentoAprovado);
 
-    } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute(
+                    "toastMensagem",
+                    pagamentoAprovado
+                            ? "Venda registrada e pagamento aprovado!"
+                            : "Venda registrada, mas pagamento recusado.");
 
-        if (request.getItens() == null || request.getItens().isEmpty()) {
-            request.setItens(new ArrayList<>());
-            request.getItens().add(new ItemVendaRequest());
-        }
+            redirectAttributes.addFlashAttribute(
+                    "toastTipo",
+                    pagamentoAprovado ? "sucesso" : "aviso");
 
-        model.addAttribute("erroVenda", e.getMessage());
-        model.addAttribute("clientes", clienteRepository.findAll());
-        model.addAttribute("jogos", jogoRepository.findAll());
+            return "redirect:/vendas";
 
-             return "formulario-venda";
+        } catch (IllegalArgumentException e) {
+
+            if (request.getItens() == null || request.getItens().isEmpty()) {
+                request.setItens(new ArrayList<>());
+                request.getItens().add(new ItemVendaRequest());
+            }
+
+            model.addAttribute("erroVenda", e.getMessage());
+            model.addAttribute("toastMensagem", e.getMessage());
+            model.addAttribute("toastTipo", "erro");
+            model.addAttribute("clientes", clienteRepository.findAll());
+            model.addAttribute("jogos", jogoRepository.findAll());
+
+            return "formulario-venda";
         }
     }
 
