@@ -66,7 +66,7 @@
                        value="1">
 
                 <div class="resumo-venda">
-                    <p>PreÃ§o unitÃ¡rio: <strong id="precoUnitario">R$ 0,00</strong></p>
+                    <p>Preço unitário: <strong id="precoUnitario">R$ 0,00</strong></p>
                     <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
                     <p>Total: <strong id="totalVenda">R$ 0,00</strong></p>
                     <p id="mensagemEstoque" role="status"></p>
@@ -77,9 +77,9 @@
                 <label for="formaPagamento">Forma de pagamento</label>
                 <select id="formaPagamento"
                         th:field="*{formaPagamento}">
-                    <option value="">Selecione uma opÃ§Ã£o</option>
+                    <option value="">Selecione uma opção</option>
                     <option value="PIX">Pix</option>
-                    <option value="CARTAO">CartÃ£o</option>
+                    <option value="CARTAO">Cartão</option>
                 </select>
 
                 <div class="acoes-venda">
@@ -101,7 +101,7 @@
             </form>
 
             <a th:href="@{/vendas}" class="botao-voltar">
-                Voltar ao histÃ³rico
+                Voltar ao histórico
             </a>
 
         </section>

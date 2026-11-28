@@ -18,7 +18,7 @@
 
 
     <main>
-        <h2>CatÃ¡logo de Jogos</h2>
+        <h2>Catálogo de Jogos</h2>
         <a th:href="@{/jogos/novo}" class="botao-cadastrar">
             + Cadastrar jogo
         </a>
@@ -28,7 +28,7 @@
               class="formulario-pesquisa">
             <input type="text"
                    name="pesquisa"
-                   placeholder="Pesquisar por nome, gÃªnero ou plataforma..."
+                   placeholder="Pesquisar por nome, gênero ou plataforma..."
                    th:value="${pesquisa}">
 
             <button type="submit" class="botao-pesquisar" title="Pesquisar">
@@ -61,11 +61,11 @@
                 <thead>
                     <tr>
                         <th>Nome</th>
-                        <th>PreÃ§o</th>
+                        <th>Preço</th>
                         <th>Plataforma</th>
-                        <th>GÃªnero</th>
+                        <th>Gênero</th>
                         <th>Estoque</th>
-                        <th>AÃ§Ãµes</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
 
@@ -74,7 +74,7 @@
                         <td th:text="${jogo.nome}">Nome do jogo</td>
                         <td th:text="${jogo.preco}">0.00</td>
                         <td th:text="${jogo.plataforma}">Plataforma</td>
-                        <td th:text="${jogo.genero}">GÃªnero</td>
+                        <td th:text="${jogo.genero}">Gênero</td>
                         <td th:text="${jogo.quantidadeEstoque}">0</td>
 
                         <td class="acoes">
@@ -99,7 +99,7 @@
 
     <div id="modalConfirmacao" class="modal-overlay">
         <div class="modal-conteudo">
-            <h2>Confirmar exclusÃ£o</h2>
+            <h2>Confirmar exclusão</h2>
 
             <p>Tem certeza de que deseja excluir este jogo?</p>
 
